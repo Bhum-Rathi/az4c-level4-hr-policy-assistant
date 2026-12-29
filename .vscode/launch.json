@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Ask HR Assistant",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "assistant",
+      "args": ["${input:hrQuestion}"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run pytest",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-q"],
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "hrQuestion",
+      "type": "promptString",
+      "description": "Enter your HR question",
+      "default": "How many days can I work from home?"
+    }
+  ]
+}
