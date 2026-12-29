@@ -41,7 +41,7 @@ a an the i me my mine you your we our do does did can could would should is are
 was were be been being have has had to of for in on at by from with and or if
 it its this that what which who when where why how many much get gets got
 company employee employees policy rules rule please tell about allowed long
-soon far entitlement due
+soon far entitlement entitled due am happens must give as
 """.split())
 
 ALIASES = {
@@ -56,10 +56,16 @@ ALIASES = {
     "combining": "combine", "combined": "combine", "receipts": "receipt",
     "required": "require", "requires": "require", "requiring": "require",
     "ahead": "advance", "monthly": "month", "extended": "extend",
+    "quit": "resignation", "quitting": "resignation",
+    "lose": "lost", "losing": "lost", "broadband": "internet",
+    "certificates": "certificate", "wedding": "marriage",
+    "stipend": "allowance", "bills": "bill",
 }
 
 
 def tokens(text: str) -> list[str]:
+    text = re.sub(r"\btime\s+off\b", "leave", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bannual\s+leave\b", "earned leave", text, flags=re.IGNORECASE)
     words = re.findall(r"[a-z]+|\d+(?:\.\d+)?", text.lower())
     return [ALIASES.get(w, w) for w in words if w not in STOP]
 
@@ -147,11 +153,11 @@ class Index:
 
     def find(self, question: str, method: str = "bm25") -> Section | None:
         ranked = self.rank(question, method)
-        if not ranked:
-            return None
-        i, score = ranked[0]
-        section = self.sections[i]
-        return section if score > 0 and self.covered(question, section) else None
+        for i, score in ranked[:5]:
+            section = self.sections[i]
+            if score > 0 and self.covered(question, section):
+                return section
+        return None
 
 
 @lru_cache(maxsize=2)

@@ -47,3 +47,13 @@ def test_exact_date(handbook):
 ])
 def test_unanswerable(handbook, question):
     assert qa.answer(question) == {"answer": "Please ask HR", "section": None}
+
+
+@pytest.mark.parametrize(("question", "section"), [
+    ("How much time off can I take for my wedding?", "4.7"),
+    ("What happens if I lose my laptop?", "9.3"),
+    ("How much notice must I give if I quit as a manager?", "8.1"),
+    ("How do I get a salary certificate?", "23.3"),
+])
+def test_handbook_paraphrases(question, section):
+    assert qa.answer(question)["section"].split()[0] == section

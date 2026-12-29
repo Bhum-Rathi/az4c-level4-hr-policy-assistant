@@ -139,6 +139,6 @@ The optional research benchmark compares BM25, MiniLM sentence embeddings, and a
 
 ### AI use
 
-I used Codex to help inspect the starter, implement retrieval and extraction, write tests and documentation, and run comparisons. I reviewed the design and results with its help. The evaluation set was used during development, so its scores may overstate performance on unseen questions. With more time I would evaluate a separate held-out set and improve handling of paraphrases and multi-part questions.
+I used Codex to inspect the starter, implement retrieval and extraction, draft the evaluation questions and expected facts, write tests and documentation, and run comparisons. I should review the code and questions before recording my explanation. The evaluation set was used during development, so its scores may overstate performance on unseen questions. With more time I would evaluate a separate held-out set and improve handling of paraphrases and multi-part questions.
 
 See `RESEARCH.md` for measurements and `VIDEO_SCRIPT.md` for the recording outline.

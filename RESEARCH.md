@@ -33,10 +33,10 @@ The 35 handwritten questions are in `evaluation/cases.py`. They include 29 answe
 
 | Method | Right fact and section | Right section | Answer correct | Refusals | False refusals | Mean warm time |
 | --- | --- | --- | --- | --- | --- | --- |
-| BM25 | 35/35 | 35/35 | 35/35 | 6/6 | 0/29 | 0.57 ms |
-| MiniLM | 34/35 | 34/35 | 34/35 | 6/6 | 0/29 | 13.11 ms |
-| Hybrid | 35/35 | 35/35 | 35/35 | 6/6 | 0/29 | 12.32 ms |
+| BM25 | 35/35 | 35/35 | 35/35 | 6/6 | 0/29 | 0.69 ms |
+| MiniLM | 34/35 | 34/35 | 34/35 | 6/6 | 0/29 | 13.72 ms |
+| Hybrid | 35/35 | 35/35 | 35/35 | 6/6 | 0/29 | 13.29 ms |
 
-Measured on Windows CPU with one OpenMP and MKL thread. Times cover retrieval and extraction after index creation. The first MiniLM model load and section encoding took about 19.74 seconds with the model already downloaded. The methods share the same lexical coverage check. MiniLM confused weekly home working with temporary fully remote work.
+Measured on Windows CPU with one OpenMP and MKL thread. Times cover retrieval and extraction after index creation. The first MiniLM model load and section encoding took about 21.00 seconds with the model already downloaded. The methods share the same lexical coverage check. MiniLM confused weekly home working with temporary fully remote work.
 
 These questions also informed development, so the results are not a held-out estimate. The fragment checks cannot fully judge whether every detail is correct. I would next test independently written paraphrases and unsupported exceptions. The expected facts are specific to my generated handbook.
