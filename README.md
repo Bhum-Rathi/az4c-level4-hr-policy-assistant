@@ -139,6 +139,6 @@ The optional research benchmark compares BM25, MiniLM sentence embeddings, and a
 
 ### AI use
 
-AI tools assisted with implementation, test creation, evaluation questions, and documentation. The evaluation set was used during development, so its scores may overstate performance on unseen questions. With more time I would evaluate a separate held-out set and improve handling of paraphrases and multi-part questions.
+I used AI to draft the implementation, tests, evaluation questions, and documentation, and to help run the retrieval comparisons. I selected BM25 based on the measured development results and its lower response time. The same questions informed development, so I would test a separate set next and improve handling of paraphrases and multi-part questions.
 
 See `RESEARCH.md` for measurements and `VIDEO_SCRIPT.md` for the recording outline.
