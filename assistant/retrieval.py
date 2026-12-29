@@ -149,7 +149,12 @@ class Index:
         count = len(self.sections)
         rare_limit = min(2.2, math.log(1 + max(count - 0.5, 0.5) / 1.5))
         rare = [w for w in matched if self.keyword.idf(w) >= rare_limit]
-        return bool(rare) and len(matched) / len(words) >= 0.45
+        query_tokens = tokens(question)
+        body_tokens = tokens(section.body)
+        body_pairs = set(zip(body_tokens, body_tokens[1:]))
+        phrase_match = any(pair in body_pairs and bool(set(pair) & title)
+                           for pair in zip(query_tokens, query_tokens[1:]))
+        return (bool(rare) or phrase_match) and len(matched) / len(words) >= 0.45
 
     def find(self, question: str, method: str = "bm25") -> Section | None:
         ranked = self.rank(question, method)

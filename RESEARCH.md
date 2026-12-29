@@ -25,7 +25,7 @@ Sources
 
 ## 3. Stopping unsupported answers
 
-The assistant extracts text and table rows from the selected section. It checks for meaningful word overlap, requires at least 45% query coverage and a relatively rare matching word, and rejects unknown words. When the check fails it returns exactly `Please ask HR` with a null section. This conservative rule can reject valid paraphrases and can miss unsupported conditions. Questions cannot instruct the extractor to use outside knowledge.
+The assistant extracts text and table rows from the selected section. It checks the top five candidates for meaningful word overlap, requires at least 45% query coverage and a relatively rare matching word or matching phrase in the section title and text, and rejects unknown words. When the check fails it returns exactly `Please ask HR` with a null section. This conservative rule can reject valid paraphrases and can miss unsupported conditions. Questions cannot instruct the extractor to use outside knowledge.
 
 ## 4. Measured results
 
@@ -33,10 +33,10 @@ The 35 handwritten questions are in `evaluation/cases.py`. They include 29 answe
 
 | Method | Right fact and section | Right section | Answer correct | Refusals | False refusals | Mean warm time |
 | --- | --- | --- | --- | --- | --- | --- |
-| BM25 | 35/35 | 35/35 | 35/35 | 6/6 | 0/29 | 0.69 ms |
-| MiniLM | 34/35 | 34/35 | 34/35 | 6/6 | 0/29 | 13.72 ms |
-| Hybrid | 35/35 | 35/35 | 35/35 | 6/6 | 0/29 | 13.29 ms |
+| BM25 | 35/35 | 35/35 | 35/35 | 6/6 | 0/29 | 0.71 ms |
+| MiniLM | 34/35 | 34/35 | 34/35 | 6/6 | 0/29 | 17.64 ms |
+| Hybrid | 35/35 | 35/35 | 35/35 | 6/6 | 0/29 | 13.92 ms |
 
-Measured on Windows CPU with one OpenMP and MKL thread. Times cover retrieval and extraction after index creation. The first MiniLM model load and section encoding took about 21.00 seconds with the model already downloaded. The methods share the same lexical coverage check. MiniLM confused weekly home working with temporary fully remote work.
+Measured on Windows CPU with one OpenMP and MKL thread. Times cover retrieval and extraction after index creation. The first MiniLM model load and section encoding took about 19.38 seconds with the model already downloaded. The methods share the same lexical coverage check. MiniLM confused weekly home working with temporary fully remote work.
 
 These questions also informed development, so the results are not a held-out estimate. The fragment checks cannot fully judge whether every detail is correct. I would next test independently written paraphrases and unsupported exceptions. The expected facts are specific to my generated handbook.

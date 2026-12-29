@@ -54,6 +54,7 @@ def test_unanswerable(handbook, question):
     ("What happens if I lose my laptop?", "9.3"),
     ("How much notice must I give if I quit as a manager?", "8.1"),
     ("How do I get a salary certificate?", "23.3"),
+    ("How many days can I work from home?", "5.1"),
 ])
 def test_handbook_paraphrases(question, section):
     assert qa.answer(question)["section"].split()[0] == section
