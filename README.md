@@ -139,6 +139,6 @@ The optional research benchmark compares BM25, MiniLM sentence embeddings, and a
 
 ### AI use
 
-I used AI to draft the implementation, tests, evaluation questions, and documentation, and to help run the retrieval comparisons. I selected BM25 based on the measured development results and its lower response time. The same questions informed development, so I would test a separate set next and improve handling of paraphrases and multi-part questions.
+I used ChatGPT and Codex to make sense of the assignment and explore ways to search the handbook. They helped draft the code, tests, evaluation questions, and documentation, and helped run the comparisons. The results favored BM25 because it matched hybrid accuracy on the development questions and responded faster. I would next test on a separate set of questions to see how well the approach handles unfamiliar wording.
 
 See `RESEARCH.md` for measurements and `VIDEO_SCRIPT.md` for the recording outline.
